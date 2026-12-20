@@ -1,4 +1,4 @@
-## . ݁₊ ⊹ . ݁ ⟡ ݁ . ⊹ ₊ ݁.   hi there   ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧ 
+## ────୨ৎ hi there ୨ৎ────
 
 <!--
 **trvxtt/trvxtt** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
