@@ -1,28 +1,21 @@
-      - name: Fetch and Update LeetCode Stats
-        env:
-          LEETCODE_USER: trvxtt
-        run: |
-          DATA=$(curl -s -X POST "https://leetcode.com" \
-            -H "Content-Type: application/json" \
-            -H "User-Agent: Mozilla/5.0" \
-            -H "Referer: https://leetcode.com" \
-            -d '{"query":"query { matchedUser(username: \"'"$LEETCODE_USER"'\") { submitStats: submitStatsGlobal { acSubmissionNum { difficulty count } } } }"}')
+name: LeetCode Stats
 
-          # Validate JSON response before parsing
-          if ! echo "$DATA" | jq -e .data.matchedUser >/dev/null 2>&1; then
-            echo "Invalid response from LeetCode: $DATA"
-            exit 1
-          fi
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
 
-          ALL=$(echo "$DATA" | jq -r '.data.matchedUser.submitStats.acSubmissionNum[0].count')
-          EASY=$(echo "$DATA" | jq -r '.data.matchedUser.submitStats.acSubmissionNum[1].count')
-          MED=$(echo "$DATA" | jq -r '.data.matchedUser.submitStats.acSubmissionNum[2].count')
-          HARD=$(echo "$DATA" | jq -r '.data.matchedUser.submitStats.acSubmissionNum[3].count')
-
-          cat <<EOF > README.md
-          ### LeetCode Progress
-          * **Total Solved:** $ALL
-          * **Easy:** $EASY | **Medium:** $MED | **Hard:** $HARD
-          * *Last updated: $(date -u +'%Y-%m-%d %H:%M UTC')*
-          EOF
-
+jobs:
+  leetcode:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          filename: leetcode.svg
+          base: ""
+          plugin_leetcode: yes
+          plugin_leetcode_user: trvxtt
+          plugin_leetcode_sections: solved
